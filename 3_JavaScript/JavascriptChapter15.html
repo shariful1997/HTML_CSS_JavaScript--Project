@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 15: Working with Media</title>
+</head>
+<body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+    <h1>Working with Media</h1>
+
+    <!--  Adding JavaScript to SVG -->
+    <h2> Adding JavaScript to SVG</h2>
+    <script type="text/ecmascript">
+        ![CDATA[
+        // Set element onclick event handler
+        window.onload = function() {
+            const svgSquare = document.getElementById('squareElement');
+
+            // Onclick event handler, change color
+            svgSquare.onclick = function handleClick() {
+                const fillColor = this.getAttribute('fill');
+                if (fillColor === '#ff0000') {
+                    this.setAttribute('fill', '#0000ff');
+                } else {
+                    this.setAttribute('fill', '#ff0000');
+                }
+            }
+        }
+        ]]>
+    </script>
+    <svg width="600" height="200">
+        <rect id="squareElement" width="400" height="300" fill="#ff0000" x="18" y="10" />
+    </svg>
+    <!-- Creating an SVG Bar Chart with D3 -->
+    <h2> Creating an SVG Bar Chart with D3</h2>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/5.15.0/d3.min.js"></script>
+    <script type="text/javascript">
+        const chartData = [56, 99, 14, 12, 46, 33, 22, 100, 87, 6, 55, 44, 27, 28, 34];
+
+        const chartHeight = 400;
+        const barWidth = 25;
+
+        const xScale = d3
+            .scaleLinear()
+            .domain([0, d3.max(chartData)])
+            .range([0, chartHeight]);
+
+        const svgChart = d3
+            .select('body')
+            .append('svg')
+            .attr('width', chartData.length * (barWidth + 1))
+            .attr('height', chartHeight);
+
+        svgChart
+            .selectAll('rect')
+            .data(chartData)
+            .enter()
+            .append('rect')
+            .attr('fill', '#008b8b')
+            .attr('x', function(d, i) {
+                return i * (barWidth + 1);
+            })
+            .attr('y', function(d) {
+                return chartHeight - xScale(d);
+            })
+            .attr('width', barWidth)
+            .attr('height', xScale);
+    </script>
+
+    <!-- Integrating SVG and the Canvas Element in HTML -->
+    <h2>Integrating SVG and the Canvas Element in HTML</h2>
+    <canvas id="canvasElement" width="400" height="100">
+        <p>canvas item alternative content</p>
+    </canvas>
+
+    <svg id="svgElement" height="400">
+        <title>SVG Circle</title>
+        <circle id="redCircle" cx="100" cy="100" r="100" fill="red" stroke="#000" />
+    </svg>
+
+    <script type="text/javascript">
+        window.onload = function () {
+            const canvasContext = document.getElementById("canvasElement").getContext('2d');
+            canvasContext.fillStyle = 'rgba(0,200,0,0.7)';
+            canvasContext.fillRect(0, 0, 100, 100);
+        }
+    </script>
+
+    <!-- Running a Routine When an Audio File Begins Playing -->
+    <h2>Running a Routine When an Audio File Begins Playing</h2>
+    <audio id="audioElement" controls>
+        <source src="plane-safety-instructions-17273.mp3" type="audio/wav" />
+        <p><a href="plane-safety-instructions-17273.mp3">Meadow sounds</a></p>
+    </audio>
+    <script>
+        const audioControl = document.getElementById('audioElement');
+        audioControl.addEventListener('play', showAudioInfo);
+
+        function showAudioInfo() {
+            const infoText = 'A summer field near a lake in July.';
+            const textNode = document.createTextNode(infoText);
+            const infoDiv = document.createElement('div');
+            infoDiv.appendChild(textNode);
+            document.body.appendChild(infoDiv);
+        }
+    </script>
+
+    <!--Controlling Video from JavaScript with the video Element -->
+    <h2>Controlling Video from JavaScript with the video Element</h2>
+    <video id="videoElement" height="300px" controls>
+        <source src="Asif.mp4" type="video/mp4"/>
+        <source src="Asif.ogv" type="video/ogg" />
+    </video>
+    <div id="feedbackDisplay"></div>
+    <div id="videoControls">
+        <button id="playButton">Play</button>
+        <button id="stopButton">Stop</button>
+        <button id="pauseButton">Pause</button>
+    </div>
+
+    <script>
+        const videoControl = document.getElementById('videoElement');
+
+        function startVideo() {
+            videoControl.play();
+            document.getElementById('pauseButton').disabled = false;
+            document.getElementById('stopButton').disabled = false;
+            this.disabled = true;
+        }
+
+        function pauseVideo() {
+            videoControl.pause();
+            document.getElementById('pauseButton').disabled = true;
+            document.getElementById('playButton').disabled = false;
+            document.getElementById('stopButton').disabled = true;
+        }
+
+        function stopVideo() {
+            videoControl.pause();
+            videoControl.currentTime = 0;
+            document.getElementById('playButton').disabled = false;
+            document.getElementById('pauseButton').disabled = true;
+            this.disabled = true;
+        }
+
+        function updateProgress() {
+            const currentTime = Math.round(this.currentTime);
+            const feedbackDiv = document.getElementById('feedbackDisplay');
+            feedbackDiv.innerHTML = `${currentTime} seconds`;
+        }
+
+        // Event listeners
+        document.getElementById('playButton').addEventListener('click', startVideo);
+        document.getElementById('stopButton').addEventListener('click', stopVideo);
+        document.getElementById('pauseButton').addEventListener('click', pauseVideo);
+        videoControl.addEventListener('timeupdate', updateProgress);
+    </script>
+</body>
+</html>

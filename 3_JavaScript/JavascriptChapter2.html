@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2 - Strings and Regular Expressions</title>
+</head>
+
+<body>
+  <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+  <h1>Chapter 2: Strings and Regular Expressions</h1>
+
+  <!--Checking for an Existing, Nonempty String -->
+  <div id="checking">
+
+    <script>
+      const input = "Hello, World!";
+      if (input && input.length > 0) {
+        console.log("this is valid and not empty.");
+      } else {
+        console.log("this is empty.");
+      }
+    </script>
+  </div>
+
+  <!--Converting a Numeric Value to a Formatted String -->
+  <div id="numeric to string">
+   
+    <script>
+      const number = 1234567.89;
+      const newNumber = number.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+      console.log(newNumber); 
+    </script>
+  </div>
+
+  <!--  Using Template Literals for Clearer String Concatenation -->
+  <div id="literals">
+    <script>
+      const name = "Fahim";
+      const message = `Hello, ${name}! Welcome to IDB.`;
+      console.log(message);
+    </script>
+  </div>
+
+  <!-- Performing a Case-Insensitive String Comparison -->
+  <div id="case insensitive comparison">
+    <script>
+      const str1 = "fahim";
+      const str2 = "Fahim";
+      const result = str1.toLowerCase() === str2.toLowerCase();
+      console.log(result); 
+    </script>
+  </div>
+
+  <!-- Checking If a String Contains a Specific Substring -->
+  <div id="checking substring">
+    <script>
+      const String1 = "JavaScript is fun";
+      const string2 = "JavaScript";
+      if (String1.includes(string2)) {
+        console.log("The string2 is present.");
+      } else {
+        console.log("The string 2 is not present.");
+      }
+    </script>
+  </div>
+
+  <!--Replacing All Occurrences of a String -->
+  <div id="replacing occurrences">
+    
+    <script>
+      const text = "India is small country";
+      const newText = text.replaceAll("India", "Bangladesh");
+      console.log(newText); 
+    </script>
+  </div>
+  <!--Using a Regular Expression to Replace Patterns in a String -->
+  <div id="replace">
+    <script>
+      const Text = "The score is $90";
+      const modifiedText = Text.replace(/\$90/, "$100");
+      console.log(modifiedText); 
+    </script>
+  </section>
+
+  <!-- Extracting a List from a String -->
+  <div id="extracting list">
+    <script>
+      const strings = "apple,banana,orange";
+      const list = strings.split(",");
+      console.log(list); 
+    </script>
+  </div>
+
+  <!--Finding All Instances of a Pattern -->
+  <div id="finding pattern">
+    <script>
+      const PText = "This is an example. This is another example.";
+      const regex = /example/g;
+      const matching = [...PText.matchAll(regex)];
+      console.log(matching); 
+    </script>
+  </div>
+
+  <!--Removing Whitespace from the Beginning and End of a String -->
+  <div id="whitespace">
+    <script>
+      const raw = "   This is string  ";
+      const trimmed = raw.trim();
+      console.log(trimmed); 
+    </script>
+  </div>
+
+  <div id="capitalize">
+    <script>
+      const lowerCaseString = "this is lowercase";
+      const capitalizedString = lowerCaseString.charAt(0).toUpperCase() + lowerCaseString.slice(1);
+      console.log(capitalizedString);
+    </script>
+  </div>
+
+  <!--  Validating an Email Address -->
+  <div id="email">
+   
+    <script>
+      const email = "test@example.com";
+      const emailRegex = /\S+@\S+\.\S+/;
+      console.log(emailRegex.test(email)); 
+    </script>
+  </section>
+
+</body>
+
+</html>

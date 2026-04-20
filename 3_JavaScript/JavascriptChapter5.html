@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5 - Arrays</title>
+</head>
+<body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+    <h1>Chapter 5: Arrays</h1>
+
+    <!-- Checking If an Object Is an Array -->
+    <div id="checking-array">
+        <script>
+            const arra = [1, 2, 3];
+            console.log(Array.isArray(arra));  
+        </script>
+    </div>
+
+    <!--Iterating Over All the Elements in an Array -->
+    <div id="iterating array">
+       
+        <script>
+            const sport = ["cricket", "football", "hoacky"];
+            sport.forEach(sport => console.log(sport));
+        </script>
+    </div>
+
+    <!--Checking If Two Arrays Are Equal -->
+    <div id="checking array">
+        
+        <script>
+            const arr1 = [1, 2, 3];
+            const arr2 = [1, 2, 3];
+            const Equal = JSON.stringify(arr1) === JSON.stringify(arr2);
+            console.log(Equal);  
+        </script>
+    </div>
+
+    <!--  Breaking Down an Array into Separate Variables -->
+    <div id="array to variables">
+     
+        <script>
+            const [a, b, c] = [1, 2, 3];
+            console.log(a, b, c);  
+        </script>
+    </div>
+
+    <!--Passing an Array to a Function That Expects a List of Values -->
+    <div id="array to function">
+        
+        <script>
+            const func = [1, 2, 3];
+            console.log(Math.max(...func)); 
+        </script>
+    </div>
+
+    <!--Cloning an Array -->
+    <div id="cloning array">
+       
+        <script>
+            const original = [1, 2, 3];
+            const clone = [...original];
+            console.log(clone);  
+        </script>
+    </div>
+
+    <!-- Merging Two Arrays -->
+    <div id="merging arrays">
+        <script>
+            const array1 = [1, 2];
+            const array2 = [3, 4];
+            const merged = [...array1, ...array2];
+            console.log(merged);  
+        </script>
+    </div>
+
+    <!-- Copying a Portion of an Array by Position -->
+    <div id="copying array portion">
+        
+        <script>
+            const arrays = [1, 2, 3, 4, 5];
+            const portion = arrays.slice(1, 4);
+            console.log(portion);  
+        </script>
+    </div>
+
+    <!--Extracting Array Items That Meet Specific Criteria -->
+    <div id="array criteria">
+        
+        <script>
+            const numbers = [1, 2, 3, 4, 5,6,7,8,9,10];
+            const evenNumbers = numbers.filter(num => num % 2 === 0);
+            console.log(evenNumbers);  
+        </script>
+    </div>
+
+    <!-- Emptying an Array -->
+    <div id="emptying array">
+        <script>
+            let arr = [1, 2, 3];
+            arr.length = 0;
+            console.log(arr);  // []
+        </script>
+    </div>
+
+    <!--  Removing Duplicate Values -->
+    <div id="removing duplicate value">
+        
+        <script>
+            const duplicate = [1, 2, 2, 3,3, 4, 4];
+            const unique = [...new Set(duplicate)];
+            console.log(unique);  
+        </script>
+    </div>
+     <!--  Searching Through an Array for Exact Matches -->
+    <div id="searching exact matches">
+        
+        <script>
+            const arry = [1, 2, 3, 4, 5];
+            console.log(arry.includes(3));  
+        </script>
+    </div>
+
+</body>
+</html>

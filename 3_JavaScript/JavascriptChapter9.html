@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 9: Asynchronous Programming</title>
+</head>
+<body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+    <h1>Chapter 9: Asynchronous Programming</h1>
+
+    <!-- Updating the Page During a Loop -->
+    <div>
+        <script>
+            function doWorkInChunks() {
+                const statusElement = document.getElementById("status");
+
+                // Track the time and the number of passes through the loop
+                const startTime = Date.now();
+                let counter = 0;
+
+                statusElement.innerText = 'Processing started';
+
+                // Create an anonymous function that does one chunk of work
+                const doChunkedTask = () => {
+                    if (Date.now() - startTime < 100000) {
+                        counter += 1;
+                        statusElement.innerText = `Just generated number ${counter}`;
+
+                        // Call the function again, for the next chunk
+                        setTimeout(doChunkedTask, 0);
+                    } else {
+                        statusElement.innerText = 'Processing completed';
+                    }
+                };
+
+                // Start the process by calling the function for the first time
+                doChunkedTask();
+            }
+        </script>
+    </div>
+
+    <!-- Using a Function That Returns a Promise -->
+    <div>
+        <script>
+            const promise = fetch(
+                'https://upload.wikimedia.org/wikipedia/commons/b/b2/Eagle_nebula_pillars.jpg');
+
+            // Supply a function that logs successful requests
+            promise.then(function onSuccess(response) {
+                console.log(`HTTP status: ${response.status}`);
+            });
+
+            // Supply a function that logs errors
+            promise.catch(function onError(error) {
+                console.error(`Error: ${error}`);
+            });
+
+            // Supply a function that runs either way
+            promise.finally(function onFinally() {
+                console.log('All done');
+            });
+        </script>
+    </div>
+
+    <!-- Promisifying an Asynchronous Function That Uses a Callback -->
+    <div>
+        <script>
+            function factorializeNumber(number, successCallback, failureCallback) {
+                if (number < 0) {
+                    failureCallback(
+                        new Error('Factorials are only defined for positive numbers'));
+                } else if (number !== Math.trunc(number)) {
+                    failureCallback(new Error('Factorials are only defined for integers'));
+                } else {
+                    setTimeout(() => {
+                        if (number === 0 || number === 1) {
+                            successCallback(1);
+                        } else {
+                            let result = number;
+                            while (number > 1) {
+                                number -= 1;
+                                result *= number;
+                            }
+                            successCallback(result);
+                        }
+                    }, 5000); // This hard-coded 5-second delay simulates a long async process
+                }
+            }
+
+            // Using the factorializeNumber function
+            factorializeNumber(5, logResult, logError);
+
+            function logResult(result) {
+                console.log(`5! = ${result}`);
+            }
+
+            function logError(error) {
+                console.log(`Error: ${error.message}`);
+            }
+
+            // Promisifying the function
+            function factorializeNumberPromise(number) {
+                return new Promise((resolve, reject) => {
+                    factorializeNumber(number,
+                        result => {
+                            resolve(result);
+                        },
+                        error => {
+                            reject(error);
+                        });
+                });
+            }
+
+            factorializeNumberPromise(5)
+                .then(result => {
+                    console.log(`5! = ${result}`);
+                })
+                .catch(error => {
+                    console.log(error);
+                });
+        </script>
+    </div>
+
+    <!--Executing Multiple Promises Concurrently -->
+    <div>
+        <script>
+            function randomWaitPromise() {
+                return new Promise((resolve, reject) => {
+                    // Decide how long to wait
+                    const waitMilliseconds = Math.round(Math.random() * 10000);
+
+                    // Simulate an asynchronous task with setTimeout()
+                    setTimeout(() => {
+                        console.log(`Resolved after ${waitMilliseconds}`);
+                        // Return the number of seconds waited
+                        resolve(waitMilliseconds);
+                    }, waitMilliseconds);
+                });
+            }
+
+            // Create three promises
+            const promise1 = randomWaitPromise();
+            const promise2 = randomWaitPromise();
+            const promise3 = randomWaitPromise();
+            const promises = [promise1, promise2, promise3];
+
+            // Wait for all of them, then log the result
+            Promise.all(promises).then(values => {
+                console.log(`All done with: ${values}`);
+            });
+        </script>
+    </div>
+
+    <!-- 9.5 Waiting for a Promise to Finish with Await and Async -->
+    <div>
+        <script>
+            async function getImage() {
+                const url = 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Eagle_nebula_pillars.jpg';
+
+                try {
+                    const response = await fetch(url);
+                    console.log(`HTTP status: ${response.status}`);
+                } catch (err) {
+                    console.error(`Error: ${error}`);
+                } finally {
+                    console.log('All done');
+                }
+            }
+
+            getImage().then(() => {
+                console.log('All asynchronous steps completed');
+            });
+        </script>
+    </div>
+
+    <!-- Creating an Asynchronous Generator Function -->
+    <div>
+        <script>
+            async function* generateAsyncNumbers() {
+                for (let i = 0; i < 5; i++) {
+                    await new Promise(resolve => setTimeout(resolve, 1000)); // wait 1 second
+                    yield i;
+                }
+            }
+
+            (async () => {
+                for await (let num of generateAsyncNumbers()) {
+                    console.log(num);
+                }
+            })();
+        </script>
+    </div>
+
+</body>
+</html>

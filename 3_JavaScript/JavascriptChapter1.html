@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First Chapter: Environment</title>
+  
+</head>
+
+<body>
+
+  <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+  <p>Chapter 1: Setting Up a Development Environment
+  </p>
+
+  <script>
+    // JavaScript Console Method
+    const mydetails = {
+      firstName: "MD SHARIFUL",
+      lastName: "ISLAM",
+      email: "activesharif247@gmail.com",
+      phone: "01405325130"
+    };
+    console.log(mydetails); // Warning: showing the userInfo object
+
+    // Check error if the object name is wrong
+    const userLocation = {
+      homeDistrict: "Mymensingh",
+      id: 1288594,
+      tspCenter: "Panthapath"
+    };
+    console.error(userLocation);
+
+    // Check true or false by console.assert
+    const userAge = 25;
+    console.assert(userAge > 28, "User age is not greater than 28");
+    // Group method for structured logging
+    console.group("User Information");
+    console.log("Name: MD SHARIFUL ISLAM");
+    console.log("ID: 1288594");
+    console.log("Profession: Web Developer");
+    console.groupEnd();
+  </script>
+</body>
+
+</html>

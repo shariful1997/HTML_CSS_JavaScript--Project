@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Chapter 21</title> 
+  <link rel="stylesheet" href="style.css"> 
+  <link rel="icon" href="images.png"> <!-- Adds a favicon for the page -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column; /* Arranges the body content vertically */
+      min-height: 100vh; 
+      background-color: rgb(240, 248, 255); 
+      background-image: url(Chapter21.jpg); /* Adds a background image */
+      background-size: cover; 
+      background-position: center; 
+      background-repeat: no-repeat; /* Prevents the background from repeating */
+      background-attachment: fixed; 
+    }
+
+    nav {
+      background-color: rgba(0, 0, 0, 0.8); 
+      width: 200px;
+      padding: 20px;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+      overflow-y: auto; /* Enables vertical scrolling for nav items */
+      max-height: 90vh; 
+    }
+
+    nav a {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      color: white; 
+      text-decoration: none; /* Removes underline from links */
+      font-weight: bold; /* Makes link text bold */
+      background-color: #cd0e28; 
+      border-radius: 20px; /* Rounds the corners of the navigation links */
+      text-align: center; 
+      transition: background-color 1s ease; 
+    }
+
+    nav a:hover {
+      background-color: #290707; /* Changes background color on hover */
+    }
+
+    header {
+      width: 100%; 
+      text-align: center;
+      color: white;
+      background-color: blueviolet; 
+      padding: 15px 0; /* Adds padding to the header */
+    }
+
+    main {
+      flex: 1;
+      padding: 20px; /* Adds padding to the main content */
+      display: flex; 
+    }
+
+    .content {
+      flex: 1;
+      padding-left: 20px;
+    }
+
+    footer {
+      text-align: center; /* Centers footer text */
+      color: white;
+      background-color: black; /* Black background for the footer */
+      padding: 20px;
+      width: 100%; 
+    }
+
+    footer p,
+    footer h3 {
+      margin: 5px 0; 
+    }
+
+    .wrapper {
+      display: flex; /* Uses flexbox layout for the wrapper */
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Welcome to Chapter 21</h1> <!-- Main heading for Chapter 21 -->
+    <h2> Advance CSS </h2>
+  </header>
+
+  <div class="wrapper">
+    <nav>
+    <ul>
+      <li><a href="index.html">CSS_Home</a></li>
+    </ul>
+  </nav>
+
+    <main>
+      <div class="content">
+        <h3 style="display: flex;gap: 10px;background-color: rgba(220, 20, 60, 0.817);min-height: calc(100vh-96px);">CSS variables help us:<br>
+          ● makes our CSS code much easier to maintain since we only
+          change the value of one variable, and it will affect wherever
+          the variable used<br>
+          ● makes the code more readable since we use the names of
+          the variables</h3> 
+          <div class="variable">
+            <p class="submit">
+              The CSS counter helps us create automatic numbering outlines
+      without any JavaScript code.<br>
+      ● counter-reset - Creates a counter by giving it a name<br>
+      ● counter-increment - Increments a counter value<br>
+      ● content - Inserts generated content<br>
+      ● counter() function - Adds the value of a counter to an
+      element
+            </p> 
+          </div>
+
+        <p style="background: #c6150f;color: black;">For more   information, click on the chapter </p> 
+      </div>
+    </main>  
+  
+
+  </div>
+
+  <footer>
+    <h3>MD SHARIFUL ISLAM</h3> 
+    <p>Student of ASP.NET</p>
+    <p>Round 65</p>
+    <p>Find me on social media</p>
+    <a href="https://www.facebook.com/adnan.sharif.716?mibextid=ZbWKwL" target="_blank">
+      <img src="images (1).png" height="40" width="40" alt="Facebook"> 
+    </a>
+    <p style="color: red;">&copy; SHARIF ~ All Rights Reserved.</p> <!-- Copyright notice -->
+  </footer>
+</body>
+
+</html>

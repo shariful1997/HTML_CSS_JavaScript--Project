@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 12: Working with HTML</title>
+</head>
+<body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+
+    <h1>Chapter 12: Working with HTML</h1>
+
+    <!-- Example 12.1 Accessing a Given Element and Finding Parent and Child Elements -->
+    <div>
+        
+        <div id="logdiv">
+            <p>This is a log.</p>
+        </div>
+        <script>
+            const logDiv = document.getElementById("logdiv");
+            const logParent = logDiv.parentNode;
+            const logChildren = logDiv.childNodes;
+            console.log("Parent Node: ", logParent.nodeName);
+            console.log("Child Nodes: ", logChildren);
+        </script>
+    </div>
+
+    <!--  Traversing querySelectorAll with forEach -->
+    <div>
+        <ul>
+            <li>Log 1</li>
+            <li>Log 2</li>
+            <li>Log 3</li>
+        </ul>
+        <script>
+            const logItems = document.querySelectorAll("ul li");
+            logItems.forEach(logItem => {
+                console.log(logItem.textContent);
+            });
+        </script>
+    </div>
+
+    <!--  Adding Click Functionality -->
+    <div>
+        
+        <button id="logButton">Click Me</button>
+        <script>
+            document.getElementById("logButton").addEventListener("click", function() {
+                alert("press ok");
+            });
+        </script>
+    </div>
+
+    <!--  Finding Elements with the Same Attribute -->
+    <div>
+        
+        <input type="text" name="logField1"value="Fahim" />
+        <input type="text" name="logField2"value="Asif" />
+        <input type="password" name="logField1" placeholder="give password"/>
+        <script>
+            const logAttributeElements = document.querySelectorAll("[name='logField1']");
+            console.log("Elements with same name attribute: ", logAttributeElements);
+        </script>
+    </div>
+
+    <!--  Adding Text to a New Paragraph -->
+    <div>
+      
+        <div id="log-paragraph-container"></div>
+        <script>
+            const newLogParagraph = document.createElement('p');
+            const logTextNode = document.createTextNode("This is a new log paragraph.");
+            newLogParagraph.appendChild(logTextNode);
+            document.getElementById('log-paragraph-container').appendChild(newLogParagraph);
+        </script>
+    </div>
+
+    <!--  Adding Up Values in an HTML Table -->
+    <div>
+        <table>
+            <tbody id="logTable">
+                <tr><td>New York</td><td>500</td></tr>
+                <tr><td>California</td><td>1200</td></tr>
+                <tr><td>Feni</td><td>950</td></tr>
+            </tbody>
+        </table>
+        <script>
+            let logSum = 0;
+            const logCells = document.querySelectorAll('td:nth-of-type(2)');
+            logCells.forEach(logCell => {
+                logSum += Number.parseFloat(logCell.firstChild.data);
+            });
+            const logNewRow = document.createElement('tr');
+            const logFirstCell = document.createElement('td');
+            const logFirstCellText = document.createTextNode('Total:');
+            logFirstCell.appendChild(logFirstCellText);
+            logNewRow.appendChild(logFirstCell);
+            const logSecondCell = document.createElement('td');
+            const logSecondCellText = document.createTextNode(logSum);
+            logSecondCell.appendChild(logSecondCellText);
+            logNewRow.appendChild(logSecondCell);
+            document.getElementById('logTable').appendChild(logNewRow);
+        </script>
+    </div>
+
+    <div>
+       
+        <div id="logUpdate" role="log" aria-live="polite" aria-atomic="true" aria-relevant="additions">
+            <!-- Automatically updated log content goes here -->
+        </div>
+        <script>
+            // Simulate a log update every 3 seconds
+            setInterval(() => {
+                const logUpdateDiv = document.getElementById('logUpdate');
+                const logNewContent = document.createElement('p');
+                logNewContent.textContent = "New log update at " + new Date().toLocaleTimeString();
+                logUpdateDiv.appendChild(logNewContent);
+            }, 3000);
+        </script>
+    </div>
+
+</body>
+</html>

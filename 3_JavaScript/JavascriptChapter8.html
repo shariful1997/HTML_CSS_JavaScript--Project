@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 8: JavaScript Classes</title>
+</head>
+
+<body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+    <h1>Chapter 8: JavaScript Classes</h1>
+
+    <!-- Creating a Reusable Class -->
+    <div>
+
+        <script>
+            class Person1 {
+                constructor(firstName, lastName) {
+                    this.firstName = firstName;
+                    this.lastName = lastName;
+                }
+            }
+
+            // Test the Person class by creating an object
+            const mainperson = new Person1('Fahim', 'Foysal');
+            console.log(mainperson.firstName);  
+        </script>
+    </div>
+
+    <!--  Adding Properties to a Class -->
+    <div>
+        <script>
+            class Person {
+                constructor(firstName, lastName, dateOfBirth) {
+                    this.firstName = firstName;
+                    this.lastName = lastName;
+                    this.dateOfBirth = dateOfBirth;
+                }
+
+                get age() {
+                    if (this.dateOfBirth instanceof Date) {
+                        const today = new Date();
+                        let age = today.getFullYear() - this.dateOfBirth.getFullYear();
+
+                        const monthDiff = today.getMonth() - this.dateOfBirth.getMonth();
+                        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < this.dateOfBirth.getDate())) {
+                            age -= 1;
+                        }
+                        return age;
+                    }
+                }
+            }
+
+            // Test the Person class
+            const newPersons = new Person('Fahim', 'Foysal', new Date(1990, 5, 22));
+            console.log(newPersons.age);
+        </script>
+    </div>
+
+    <!-- Giving a Class a Better String Representation -->
+    <div>
+        <script>
+            class Person2 {
+                constructor(firstName, lastName) {
+                    this.firstName = firstName;
+                    this.lastName = lastName;
+                }
+
+                toString() {
+                    return `${this.lastName}, ${this.firstName}`;
+                }
+            }
+
+            const newPerson2 = new Person2('Luke', 'Takei');
+            console.log(newPerson2.toString());   // 'Takei, Luke'
+        </script>
+    </div>
+
+    <!--Using the Constructor Pattern to Make a Custom Class -->
+    <div>
+        <script>
+            function Person4(firstName, lastName) {
+                this.firstName = firstName;
+                this.lastName = lastName;
+
+                this.swapNames = function () {
+                    [this.firstName, this.lastName] = [this.lastName, this.firstName];
+                }
+            }
+
+            // Create a Person object
+            const newPerson5 = new Person4('Tamim', 'Iqbal');
+            console.log(newPerson5.firstName);  // 'Tamim'
+
+            newPerson5.swapNames();
+            console.log(newPerson5.firstName);  // 'Iqbal'
+        </script>
+    </div>
+
+    <!--  Supporting Method Chaining in Your Class -->
+    <div>
+        <script>
+            class Book {
+                constructor(title, author, price, publishedDate) {
+                    this.title = title;
+                    this.author = author;
+                    this.price = price;
+                    this.publishedDate = publishedDate;
+                }
+
+                raisePrice(percent) {
+                    const increase = this.price * percent;
+                    this.price += Math.round(increase) / 100;
+                    return this;
+                }
+
+                releaseNewEdition() {
+                    this.publishedDate = new Date();
+                    return this;
+                }
+            }
+
+            const book = new Book('I Love Mathematics', 'Adam Up', 15.99, new Date(2010, 2, 2));
+            console.log(book.raisePrice(15).releaseNewEdition());
+        </script>
+    </div>
+
+    <!-- 8.6 Adding Static Methods to a Class -->
+    <div>
+        <script>
+            class Books {
+                constructor(isbn, title, author, publishedDate) {
+                    this.isbn = isbn;
+                    this.title = title;
+                    this.author = author;
+                    this.publishedDate = publishedDate;
+                }
+
+                static isEqual(book, otherBook) {
+                    if (book instanceof Book && otherBook instanceof Book) {
+                        return (book.isbn.replaceAll('-', '') === otherBook.isbn.replaceAll('-', ''));
+                    } else {
+                        return false;
+                    }
+                }
+            }
+        </script>
+    </div>
+
+    <!--  Using a Static Method to Create Objects -->
+    <div>
+        <script>
+            class Book2 {
+                constructor(title, author, price, publishedDate) {
+                    this.title = title;
+                    this.author = author;
+                    this.price = price;
+                    this.publishedDate = publishedDate;
+                }
+
+                static createBook(title, author, price) {
+                    return new Book(title, author, price, new Date());
+                }
+            }
+
+            // Test the static method
+            const newBook = Book2.createBook('The Great Gatsby', 'F. Scott Fitzgerald', 10.99);
+            console.log(newBook);
+        </script>
+    </div>
+
+    <!-- Inheriting Functionality from Another Class -->
+    <div>
+        <script>
+            class Animal {
+                constructor(name) {
+                    this.name = name;
+                }
+            }
+
+            class Dog extends Animal {
+                bark() {
+                    console.log(`${this.name} says Woof!`);
+                }
+            }
+
+            const dog = new Dog('Rex');
+            dog.bark(); 
+        </script>
+    </div>
+</body>
+
+</html>

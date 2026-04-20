@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Chapter 20</title>
+  <link rel="stylesheet" href="style.css"> 
+  <link rel="icon" href="images.png"> 
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; 
+    }
+
+    body {
+      display: flex;
+      flex-direction: column; /* Organizes body content as a vertical flexbox */
+      min-height: 100vh;
+      background-color: rgb(240, 248, 255); 
+      background-image: url(chapter\ 20.jpg); 
+      background-size: cover; 
+      background-position: center; /* Centers the background image */
+      background-repeat: no-repeat; 
+      background-attachment: fixed; 
+    }
+
+    nav {
+      background-color: rgba(0, 0, 0, 0.8); 
+      width: 200px;
+      padding: 20px; 
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5); 
+      overflow-y: auto; 
+      max-height: 190vh; 
+    }
+
+    nav a {
+      display: block; /* Makes the links block-level elements */
+      margin: 10px 0;
+      padding: 10px;
+      color: white; 
+      text-decoration: none; /* Removes underline from links */
+      font-weight: bold; /* Makes the text bold */
+      background-color: #cd0e28; 
+      border-radius: 20px; /* Rounds the corners of the navigation links */
+      text-align: center; 
+      transition: background-color 1s ease; 
+    }
+
+    nav a:hover {
+      background-color: #290707; 
+    }
+
+    header {
+      width: 100%; 
+      text-align: center; 
+      color: white;
+      background-color: blueviolet; 
+      padding: 15px 0; 
+    }
+
+    main {
+      flex: 1;
+      padding: 20px; 
+      display: flex; 
+    }
+
+    .content {
+      flex: 1;
+      padding-left: 20px; 
+    }
+
+    footer {
+      text-align: center; 
+      color: white;
+      background-color: black; /* Black background for the footer */
+      padding: 20px;
+      width: 100%; 
+    }
+
+    footer p,
+    footer h3 {
+      margin: 5px 0; 
+    }
+
+    .wrapper {
+      display: flex; 
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Welcome to Chapter 20</h1> 
+    <h2>CSS Transition and Animation</h2> 
+  </header>
+  
+  <div class="wrapper">
+    <nav>
+    <ul>
+      <li><a href="index.html">CSS_Home</a></li>
+    </ul>
+  </nav>
+    
+    <main>
+      <div class="content">
+        <div class="Tran">
+          <h4 style="text-align: center; ">Css Transitions allow me to change CSS property values smoothly (from one value to another)
+            over a given duration</h4> <!-- Explanation of CSS Transitions -->
+        </div>
+        <div class="trans">
+        <h4>Animation let HTML elements gradually change from one style 
+          to another .To use CSS animation,you must first define some key frames for
+          the Animation .</h4> 
+        </div><br>
+        <div class="Tran">
+          Hover Me <!-- Example of transition effect on hover -->
+      </div>
+  
+      <div class="trans">
+          Animation Box <!-- Example of an animation box -->
+      </div>
+        <p style="background: #c6150f;color: black;">For more   information, click on the chapter </p> 
+      </div>
+    </main>  
+ 
+
+  </div>
+
+  <footer>
+    <h3>MD SHARIFUL ISLAM</h3> 
+    <p>Student of ASP.NET</p>
+    <p>Round 65</p>
+    <p>Find me on social media</p>
+    <a href="https://www.facebook.com/adnan.sharif.716?mibextid=ZbWKwL" target="_blank">
+      <img src="images (1).png" height="40" width="40" alt="Facebook"> 
+    </a>
+    <p style="color: red;">&copy; SHARIF ~ All Rights Reserved.</p> <!-- Copyright notice -->
+  </footer>
+</body>
+
+</html>

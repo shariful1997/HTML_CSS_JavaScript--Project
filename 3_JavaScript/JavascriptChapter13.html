@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 13</title>
+    <style>
+      input{
+        background-color: rgb(67, 78, 90);
+        color: black;
+        margin: 5PX;
+      }
+      label
+      {
+            color: rgb(65, 23, 117);   
+            font-weight: lighter; 
+      }
+      img {
+        max-width: 200px;
+        margin-top: 10px;
+      }
+      form
+      {
+        padding: 030px;
+        background-color: darkgrey;
+      }
+    </style>
+</head>
+<body style="background-color: antiquewhite;"></body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+    <h1>Chapter 13:Fetching Remote Data</h1>
+    <div id="fetchOutput"></div>
+    <button onclick="loadFetchData()">click for details</button>
+
+    <h2>Submit This Post</h2>
+    <form id="postForm" enctype="multipart/form-data">
+        <label for="title">First Name:</label>
+        <input type="text" id="title" required />
+        <br>
+        <label for="body">Last Name:</label>
+        <input type="text" id="body" required />
+        <br>
+        <label for="subject">Subject:</label>
+        <select name="subject" id="subject"></select>
+        <br>
+        <label for="date">Submit Date:</label>
+        <input type="date" id="date" required />
+        <br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" required />
+        <br>
+        <label for="photo">Upload Photo:</label>
+        <input type="file" id="photo" accept="image/*" required />
+        <br>
+        <img id="photoPreview" src="#" alt="Photo Preview" style="display: none;">
+        <br>
+        <button type="submit">Submit Post</button>
+    </form>
+
+    <!-- show input-->
+    <h2>Submitted Information:</h2>
+    <div id="userData"></div>
+
+    <script>
+        function addSubjects() {
+            const subjects = ["SQL", "C#", "HTML", "CSS", "JAVASCRIPT"];
+            const subjectDropdown = document.getElementById("subject");
+    
+            subjects.forEach(subject => {
+                const option = document.createElement("option");
+                option.value = subject.toLowerCase();
+                option.textContent = subject;
+                subjectDropdown.appendChild(option);
+            });
+        }
+
+        // when page load subject will be add
+        window.onload = addSubjects;
+
+        function loadFetchData() {
+            const url = 'https://jsonplaceholder.typicode.com/posts';
+
+            fetch(url)
+                .then(response => response.json()) // convert to json
+                .then(data => {
+                    //1st 5 post show
+                    let output = '<h3>Posts:</h3>';
+                    data.slice(0, 5).forEach(post => {
+                        output += `<h4>${post.title}</h4><p>${post.body}</p>`;
+                    });
+                    document.getElementById("fetchOutput").innerHTML = output;
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        // when submet then will be show information
+        document.getElementById('postForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // cancel form default submission
+
+            const title = document.getElementById('title').value;
+            const body = document.getElementById('body').value;
+            const subject = document.getElementById('subject').value;
+            const date = document.getElementById('date').value;
+            const password = document.getElementById('password').value;
+            const photo = document.getElementById('photo').files[0];
+
+            // information show
+            const userData = `
+                <h3>User Information:</h3>
+                <p><strong>First Name:</strong> ${title}</p>
+                <p><strong>Last Name:</strong> ${body}</p>
+                <p><strong>Subject:</strong> ${subject}</p>
+                <p><strong>Submit Date:</strong> ${date}</p>
+                <p><strong>Password:</strong> ${password}</p>
+            `;
+            document.getElementById('userData').innerHTML = userData;
+
+            // show photo preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const photoPreview = document.getElementById('photoPreview');
+                photoPreview.src = e.target.result;
+                photoPreview.style.display = 'block';
+            };
+            reader.readAsDataURL(photo);
+
+            //send post request
+            const url = 'https://jsonplaceholder.typicode.com/posts';
+            const postData = {
+                title: title,
+                body: body,
+                subject: subject,
+                date: date,
+                password: password,
+                userId: 1
+            };
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(postData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Success:', data);
+                alert('Post submitted successfully!');
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>

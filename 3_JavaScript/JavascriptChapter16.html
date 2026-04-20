@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 16: Writing Web Applications</title>
+</head>
+
+<body>
+  <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+  <h1>Chapter 16: Writing Web Applications</h1>
+ <script>
+    // Check if mobile
+    const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+    console.log(isMobile ? 'Mobile device detected' : 'Not a mobile device');
+  </script>
+
+  <!-- Testing and Profiling a Progressive Web Application -->
+
+  <script>
+    // Simple performance 
+    const startTime = performance.now();
+
+    // Your code here
+
+    const endTime = performance.now();
+    console.log(`Execution time: ${endTime - startTime} milliseconds.`);
+  </script>
+
+  <!--  Getting the Value of the Current URL -->
+
+  <script>
+    const currentUrl = window.location.href;
+    console.log('Current URL:', currentUrl);
+  </script>
+
+  <!-- Copying Text to a User’s Clipboard -->
+  <h2> Copying Text to a User’s Clipboard</h2>
+  <input type="text" id="textToCopy" value="Copy this text!" />
+  <button id="copyButton">Copy Text</button>
+  <script>
+    document.getElementById('copyButton').onclick = function () {
+      const text = document.getElementById('textToCopy').value;
+      navigator.clipboard.writeText(text)
+        .then(() => console.log('Text copied to clipboard!'))
+        .catch(err => console.error('Error copying text: ', err));
+    };
+  </script>
+  <!-- Loading a File Locally in the Browser -->
+  <h2> Loading a File Locally in the Browser</h2>
+  <input type="file" id="fileInput" />
+  <script>
+    document.getElementById('fileInput').addEventListener('change', function (event) {
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        console.log('File content:', e.target.result);
+      };
+      reader.readAsText(file);
+    });
+  </script>
+
+</body>
+
+</html>

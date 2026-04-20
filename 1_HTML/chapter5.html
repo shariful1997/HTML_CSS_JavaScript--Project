@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"> 
+  <title>Chapter-5</title>
+  <style>
+    body {
+      margin: 0; 
+      height: 100%; 
+      background-image: url('chapter5.jpeg'); 
+      background-size: cover; 
+      background-position: center; 
+      background-repeat: no-repeat; 
+      background-attachment: fixed; 
+      display: flex; 
+      flex-direction: column; 
+    }
+
+    header {
+      background-color:greenyellow;
+      color: indigo; 
+      text-align: center; 
+      padding: 10px 0;
+    }
+
+    nav {
+      background-color: rgba(0, 0, 0, 0.8); 
+      width: 200px;
+      padding: 20px; 
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5); 
+      overflow-y: auto;
+      max-height: 100vh; 
+    }
+
+    nav a {
+      display: block; 
+      margin: 10px 0; 
+      padding: 10px; 
+      color: white;
+      text-decoration: none; 
+      font-weight: bold;
+      background-color: #cd0e28; 
+      border-radius: 20px; 
+      text-align: center; 
+      transition: background-color 1s ease;
+    }
+
+    nav a:hover {
+      background-color: #290707;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px; 
+      display: flex;
+    }
+
+    .content {
+      flex: 1;
+      padding-left: 20px;
+    }
+
+    footer {
+      text-align: center; 
+      color: white; 
+      background-color: black; 
+      padding: 20px; 
+      width: 100%; 
+    }
+
+    footer p, footer h3 {
+      margin: 5px 0; 
+    }
+
+    .form {
+      margin-top: 20px; 
+      background-color: rgba(117, 100, 100, 0.285); 
+      padding: 20px;
+      border-radius: 10px; 
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to Chapter 5</h1> <!-- Main title for the chapter -->
+    <h2>Web Forms</h2> <!-- Subtitle for the chapter -->
+  </header>
+
+  <div class="wrapper" style="display: flex;">
+    <nav>
+      <!-- <h2 style="color: white;">HTML Chapters</h2> Section title for navigation -->
+      <a href="index.html">Back Home</a>
+    </nav>
+
+    <main>
+      <div class="content">
+        <h3 style="background-color: rgba(202, 172, 133, 0.66);">Please fill out the following form:</h3> <!-- Instruction for form -->
+        <div class="form">
+          <form> <!-- Start of the form -->
+            <label>First Name:</label><br>
+            <input type="text" placeholder="Enter your first name" required><br><br> <!-- First name input -->
+            <label>Last Name:</label><br>
+            <input type="text" placeholder="Enter your last name" required><br><br> <!-- Last name input -->
+            <label>Email:</label><br>
+            <input type="email" placeholder="Enter your email" required><br><br> 
+            <label>Enter Date:</label><br>
+            <input type="date" placeholder="Enter date" required><br><br> <!-- Date input -->
+            <label>Number:</label><br>
+            <input type="number" placeholder="Enter your Number" required><br><br> <!-- Number input -->
+            <label>Password:</label><br>
+            <input type="password" placeholder="Enter your password" required><br><br> <!-- Password input -->
+           
+            <label>Message:</label><br>
+            <textarea placeholder="Enter your message" rows="4" cols="50" required></textarea><br><br> <!-- Message textarea -->
+            <input type="submit" value="Submit"> <!-- Submit button -->
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <h3>MD SHARIFUL ISLAM</h3> 
+    <p>Student of ASP.NET</p>
+    <p>Round 65</p>
+    <p>Find me on social media</p>
+    <a href="https://www.facebook.com/adnan.sharif.716?mibextid=ZbWKwL" target="_blank">
+      <img src="images (1).png" height="40" width="40" alt="Facebook"> 
+    </a>
+    <p style="color: red;">&copy; Sharif, all rights reserved</p> <!-- Copyright notice -->
+  </footer>
+</body>
+</html>

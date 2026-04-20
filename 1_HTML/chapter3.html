@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter-3</title> <!-- Page title -->
+  <link rel="icon" href="images.png"> <!-- Favicon for browser tab -->
+  <link rel="stylesheet" href="style.css"> <!-- Links external CSS -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; 
+    }
+
+    body {
+      display: flex;
+      flex-direction: column; 
+      min-height: 100vh;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    nav {
+      background-color: rgba(0, 0, 0, 0.8); 
+      width: 200px;
+      padding: 20px;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5); 
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+
+    nav a {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      background-color: #cd0e28;  
+      border-radius: 20px;
+      text-align: center;
+      transition: background-color 1s ease;
+    }
+
+    nav a:hover {
+      background-color: #290707; 
+    }
+
+    header {
+      width: 100%;
+      text-align: center;
+      color: white;
+      background-color: blueviolet; 
+      padding: 15px 0;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+    }
+
+    .content {
+      flex: 1;
+      padding-left: 20px; 
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      background-color: black; 
+      padding: 20px;
+      width: 100%;
+    }
+
+    footer p, footer h3 {
+      margin: 5px 0;
+    }
+
+    .wrapper {
+      display: flex; 
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome</h1>
+    <h2>Chapter 3: HTML Styles</h2>
+  </header>
+
+  <div class="wrapper">
+    <nav>
+      <!-- <h2 style="color: white;">HTML Chapters</h2> -->
+      <a href="index.html">Back Home</a>
+    </nav>
+
+    <main>
+      <div class="content">
+        <p class="c3">This is a <i>Head</i></p> <!-- Italic text example -->
+        <figure>
+          <img src="Head.jpg" alt="Head" height="200" width="120"> <!-- Image and alt attribute -->
+          <figcaption style="background-color: deepskyblue;color: black;height: fit-content;width: fit-content;">Travis head 100 against India</figcaption> <!-- Caption for image -->
+        </figure>
+        <p class="best">This is one of the <u>best</u> innings in her life.</p> <!-- Underlined text -->
+        <p class="capa">We all know her <mark>Capability</mark>.</p> <!-- Highlighted text -->
+        <div class="sub">
+          <p>This is a <sub>Bat</sub></p> <!-- Subscript example -->
+          <p>This is a <sup>ball</sup></p> <!-- Superscript example -->
+        </div>
+        <p>For More Information</p>
+        <p style="background-color: rgb(167, 160, 151);height: fit-content;width: fit-content;">visit chapter</p> <!-- Additional info styling -->
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <h3>MD SHARIFUL ISLAM</h3> 
+    <p>Student of ASP.NET</p>
+    <p>Round 65</p>
+    <p>Find me on social media</p>
+    <a href="https://www.facebook.com/adnan.sharif.716?mibextid=ZbWKwL" target="_blank">
+      <img src="images (1).png" height="40" width="40" alt="Facebook"> 
+    </a>
+    <p style="color: red;">&copy; Sharif, all rights reserved</p> <!-- Copyright notice -->
+  </footer>
+</body>
+</html>

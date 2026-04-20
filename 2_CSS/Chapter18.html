@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Chapter 18</title> 
+  <link rel="stylesheet" href="style.css"> <!-- Link to external CSS file -->
+  <link rel="icon" href="images.png"> <!-- Favicon for the webpage -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; 
+    }
+
+    body {
+      display: flex; 
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: rgb(240, 248, 255); /* Light background color */
+      background-image: url('Chapter18.webp'); /* Sets background image */
+      background-size: cover; 
+      background-position: center; /* Centers the background image */
+      background-repeat: no-repeat; 
+      background-attachment: fixed; 
+    }
+
+    nav {
+      background-color: rgba(0, 0, 0, 0.8); 
+      width: 200px;
+      padding: 20px;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5); /* Shadow on navigation bar */
+      overflow-y: auto; /* Enables scrolling if navigation is too long */
+      max-height: 130vh; 
+    }
+
+    nav a {
+      display: block; /* Displays link as block element */
+      margin: 10px 0;
+      padding: 10px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold; /* Makes text bold */
+      background-color: #cd0e28; /* Red background for links */
+      border-radius: 20px; /* Rounds corners for links */
+      text-align: center; /* Centers text in navigation links */
+      transition: background-color 1s ease; 
+    }
+
+    nav a:hover {
+      background-color: #290707; 
+    }
+
+    header {
+      width: 100%; 
+      text-align: center; /* Centers text in the header */
+      color: white;
+      background-color: blueviolet;
+      padding: 15px 0; 
+    }
+
+    main {
+      flex: 1;
+      padding: 20px; /* Adds padding to main content */
+      display: flex;
+    }
+
+    .content {
+      flex: 1;
+      padding-left: 20px; 
+    }
+
+    footer {
+      text-align: center; 
+      color: white;
+      background-color: black;
+      padding: 20px;
+      width: 100%; 
+    }
+
+    footer p,
+    footer h3 {
+      margin: 5px 0; 
+    }
+
+    .wrapper {
+      display: flex; 
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Welcome to Chapter 18</h1> <!-- Main heading for the page -->
+    <h2>CSS Display</h2> 
+  </header>
+
+  <div class="wrapper">
+    <nav>
+    <ul>
+      <li><a href="index.html">CSS_Home</a></li>
+    </ul>
+  </nav>
+
+    <main>
+      <div class="content">
+        <p style="background-color: aquamarine;">The “ display ” property specifies if/how an element is
+          displayed.</p> 
+        <p class="proper">
+          The inline-block elements have both
+          characteristics of inline and block elements.
+        </p> 
+        <p class="proper">
+          They
+          only occupy the space necessary for their contents
+          so that they will not cause any line breaks.
+        </p> 
+        <p class="child">The overflow property specifies how the overflowed content is
+          rendered inside its containing element and use opacity.</p> 
+          <h3 class="shadow">The “ text-shadow ” property adds a shadow to text and
+            accepts a comma-separated list of shadows.</h3> 
+          <p style="column-count: 4;background-color: rgba(0, 255, 255, 0.518);column-rule: #cd0e28;column-gap: 4px;border: 2px solid rebeccapurple;">
+            <!--  multi-column layout using column-count and column-rule properties -->
+            Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet
+            dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit
+            lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse
+            molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui
+            blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Nam liber tempor cum soluta nobis
+            eleifend option congue nihil imperdiet doming id quod mazim placerat facer possim assum.
+          </p>
+            <p style="background: #c6150f;color: black;">For more information, click on the chapter </p> <!-- Footer info -->
+      </div>
+
+    </main>
+
+  </div>
+
+  <footer>
+    <h3>MD SHARIFUL ISLAM</h3> 
+    <p>Student of ASP.NET</p>
+    <p>Round 65</p>
+    <p>Find me on social media</p>
+    <a href="https://www.facebook.com/adnan.sharif.716?mibextid=ZbWKwL" target="_blank">
+      <img src="images (1).png" height="40" width="40" alt="Facebook"> 
+    </a>
+    <p style="color: red;">&copy; SHARIF ~ All Rights Reserved.</p> <!-- Copyright notice -->
+  </footer>
+</body>
+
+</html>

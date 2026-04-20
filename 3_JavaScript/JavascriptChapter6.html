@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6 - Functions</title>
+</head>
+
+<body>
+  <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+  <h1>Chapter 6: Functions</h1>
+
+  <!--Passing a Function as an Argument to Another Function -->
+  <div id="function-as-argument">
+
+    <script>
+      function greet(name) {
+        return `Hello, ${name}!`;
+      }
+      function logGreeting(fn, name) {
+        console.log(fn(name));
+      }
+      logGreeting(greet, "Asif");
+    </script>
+  </div>
+
+  <!--Using Arrow Functions -->
+  <div id="arrow functions">
+
+    <script>
+      const addsum = (a, b) => a + b;
+      console.log(addsum(10, 10)); 
+    </script>
+  </div>
+
+  <!--  Providing a Default Parameter Value -->
+  <div id="default parameters">
+
+    <script>
+      function greet(name = "Guest") {
+        console.log(`Hello, ${name}`);
+      }
+      greet();
+      greet("Asif"); 
+    </script>
+  </div>
+
+  <!--Creating a Function That Accepts Unlimited Arguments -->
+  <div id="unlimited arguments">
+
+    <script>
+      function sum(...args) {
+        return args.reduce((total, num) => total + num, 0);
+      }
+      console.log(sum(1, 2, 3, 4));  
+    </script>
+  </div>
+
+  <!--  Using Named Function Parameters -->
+  <div id="named parameters">
+
+    <script>
+      function createperson({ name, age, email }) {
+        console.log(`Name: ${name}, Age: ${age}, Email: ${email}`);
+      }
+      createperson({ name: "Asif", age: 22, email: "asif@example.com" });
+    </script>
+  </div>
+  <!--  Creating a Generator Function That Yields Multiple Values -->
+  <div id="generator function">
+
+    <script>
+      function* generateNumbers() {
+        yield 1;
+        yield 2;
+        yield 3;
+        yield 4;
+      }
+      const generator = generateNumbers();
+      console.log(generator.next().value);
+      console.log(generator.next().value);
+      console.log(generator.next().value);
+      console.log(generator.next().value); 
+    </script>
+  </div>
+  <!--Fixing `this` with Function Binding -->
+  <div id="function binding">
+
+    <script>
+      const person = {
+        name: "Fahim",
+        greet() {
+          console.log(`This is ${this.name}`);
+        }
+      };
+      const greetFunction = person.greet.bind(person);
+      greetFunction();  
+    </script>
+  </div>
+
+</body>
+
+</html>

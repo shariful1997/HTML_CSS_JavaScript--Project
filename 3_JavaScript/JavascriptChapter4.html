@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4 - Dates</title>
+</head>
+<body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+    <h1>Chapter 4: Dates</h1>
+
+    <!-- Getting the Current Date and Time -->
+    <div id="current-date-time">
+        
+        <script>
+            const time = new Date();
+            console.log(time);
+        </script>
+    </div>
+
+    <!-- Converting a String to a Date -->
+    <div id="string to date">
+        
+        <script>
+            const dateStr = "2024-10-07";
+            const date = new Date(dateStr);
+            console.log(date);
+        </script>
+    </section>
+
+    <!-- Adding Days to a Date -->
+    <div id="adding-days">
+        <script>
+            const currentDate = new Date();
+            const Adddays = 5;
+            currentDate.setDate(currentDate.getDate() + Adddays);
+            console.log(currentDate);
+        </script>
+    </div>
+
+    <!-- Comparing Dates and Testing Dates for Equality -->
+    <div id="comparing dates">
+     
+        <script>
+            const date1 = new Date('2024-1-01');
+            const date2 = new Date('2024-9-07');
+            const Equal = date1.getTime() === date2.getTime();
+            console.log("Dates are same: " + Equal);
+        </script>
+    </div>
+
+    <!--  Calculating the Time Elapsed Between Two Dates -->
+    <div id="time count">
+       
+        <script>
+            const startDate = new Date('2023-01-01');
+            const endDate = new Date('2024-10-07');
+            const totaldays = endDate - startDate;
+            const elapsedDays = totaldays / (1000 * 60 * 60 * 24);
+            console.log("total days: " + elapsedDays);
+        </script>
+    </div>
+
+    <!-- Formatting a Date Value as a String -->
+    <section id="formatting date">
+        
+        <script>
+            const datetime = new Date();
+            const formattedDate = datetime.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+            });
+            console.log(formattedDate);  
+        </script>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 14: Data Persistence Examples</title>
+</head>
+<body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+    <h1>Chapter 14: Data Persistence Examples</h1>
+
+    <!-- Persisting Information with Cookies -->
+    <script>
+        // Set browser cookie
+        function createCookie(cookieName, cookieValue) {
+            const cookieString = `${cookieName}=${encodeURIComponent(cookieValue)};path=/`;
+            document.cookie = cookieString;
+            console.log(cookieString);
+        }
+
+        // Get cookie
+        function retrieveCookie(key) {
+            const keyRegex = key.replace(/([.*+?^=!:${}()|[\]/\\])/g, '\\$1');
+            const { cookie } = document;
+            const regex = new RegExp(`(?:^|;)\\s?${keyRegex}=(.*?)(?:;|$)`, 'i');
+            const match = cookie.match(regex);
+            return match && decodeURIComponent(match[1]);
+        }
+
+        // Delete cookie
+        function deleteCookie(key) {
+            const cookieStr = `${key}=;path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC`;
+            document.cookie = cookieStr;
+            console.log(cookieStr);
+        }
+    </script>
+
+    <!-- Using sessionStorage for Client-Side Storage -->
+    <form>
+        <div>
+            <label for="dataKey">Enter Key:</label>
+            <input type="text" id="dataKey" />
+        </div>
+        <div>
+            <label for="dataValue">Enter Value:</label>
+            <input type="text" id="dataValue" />
+        </div>
+    </form>
+    <button id="saveData">Save Data</button>
+    <button id="fetchData">Fetch Data</button>
+    <button id="removeData">Remove Data</button>
+
+    <p>Session Storage:</p>
+    <div id="sessionDisplay" class="data"></div>
+    <p>Local Storage:</p>
+    <div id="localDisplay" class="data"></div>
+    <p>Cookie Storage:</p>
+    <div id="cookieDisplay" class="data"></div>
+
+    <script>
+        document.getElementById('saveData').addEventListener('click', storeData);
+        document.getElementById('fetchData').addEventListener('click', fetchData);
+        document.getElementById('removeData').addEventListener('click', removeData);
+
+        function storeData() {
+            const key = document.getElementById('dataKey').value;
+            const value = document.getElementById('dataValue').value;
+
+            // Set sessionStorage
+            sessionStorage.setItem(key, value);
+
+            // Set localStorage
+            localStorage.setItem(key, value);
+
+            // Set cookie
+            createCookie(key, value);
+        }
+
+        function fetchData() {
+            const key = document.getElementById('dataKey').value;
+            const sessionElement = document.getElementById('sessionDisplay');
+            const localElement = document.getElementById('localDisplay');
+            const cookieElement = document.getElementById('cookieDisplay');
+
+            // Reset display
+            sessionElement.innerHTML = '';
+            localElement.innerHTML = '';
+            cookieElement.innerHTML = '';
+
+            // Fetch from sessionStorage
+            let sessionValue = sessionStorage.getItem(key) || '';
+            if (sessionValue) sessionElement.innerHTML = `<p>${sessionValue}</p>`;
+
+            // Fetch from localStorage
+            let localValue = localStorage.getItem(key) || '';
+            if (localValue) localElement.innerHTML = `<p>${localValue}</p>`;
+
+            // Fetch from cookies
+            let cookieValue = retrieveCookie(key) || '';
+            if (cookieValue) cookieElement.innerHTML = `<p>${cookieValue}</p>`;
+        }
+
+        function removeData() {
+            const key = document.getElementById('dataKey').value;
+            sessionStorage.removeItem(key);
+            localStorage.removeItem(key);
+            deleteCookie(key);
+        }
+    </script>
+
+    <!-- Creating a localStorage Client-Side Data Storage Item -->
+    <script>
+        try {
+            localStorage.setItem('myStorageKey', 'myStorageValue');
+        } catch (domError) {
+            if (['QuotaExceededError', 'NS_ERROR_DOM_QUOTA_REACHED'].includes(domError.name)) {
+                // handle file size exceeded error
+                console.error('Quota exceeded');
+            } else {
+                // handle any other error
+                console.error('Error:', domError);
+            }
+        }
+    </script>
+
+    <!-- Persisting Larger Chunks of Data on the Client Using IndexedDB -->
+    <script>
+        const largeData = [
+            { name: 'Tamim', age: 45, experience: 10 },
+            { name: 'Musfiq', age: 34, experience: 6 },
+            { name: 'Mahmudullah', age: 29, experience: 3 }
+        ];
+
+        // Delete the 'AppData' database for re-run
+        const deleteRequest = indexedDB.deleteDatabase('AppData');
+        deleteRequest.onerror = event => {
+            console.log('Delete error:', event);
+        };
+
+        // Open the 'AppData' database with a version of '1'
+        const dbRequest = indexedDB.open('AppData', 1);
+
+        dbRequest.onupgradeneeded = event => {
+            const db = event.target.result;
+            const { transaction } = event.target;
+
+            // Create a new object store named 'users' in the database
+            const userStore = db.createObjectStore('users', {
+                keyPath: 'userId',
+                autoIncrement: true
+            });
+
+            // Create new keys in the object store
+            userStore.createIndex('experience', 'experience', { unique: false });
+            userStore.createIndex('name', 'name', { unique: true });
+
+            transaction.oncomplete = () => {
+                console.log('Transaction complete');
+            };
+
+            const userObjectStore = transaction.objectStore('users');
+
+            // Add each value from the data object to the indexedDB database
+            largeData.forEach(user => {
+                const req = userObjectStore.add(user);
+                req.onsuccess = () => {
+                    console.log('Data added');
+                };
+            });
+        };
+
+        dbRequest.onerror = () => {
+            console.log('Error:', event.target.errorCode);
+        };
+
+        dbRequest.onsuccess = () => {
+            console.log('Datastore created');
+        };
+    </script>
+
+    <!-- Simplifying IndexedDB with a Library -->
+    <script type="module">
+        import { openDB, deleteDB } from 'https://unpkg.com/idb?module';
+
+        const userData = [
+            { name: 'Fahim', age: 20, experience: 8 },
+            { name: 'Foysal', age: 21, experience: 4 },
+            { name: 'Asif', age: 22, experience: 1 }
+        ];
+
+        (async () => {
+            // Delete existing db on page load for demo purposes
+            try {
+                await deleteDB('UserDataIDB');
+            } catch (error) {
+                console.log('Delete error:', error);
+            }
+
+            // Open the database and create the data store
+            const db = await openDB('UserDataIDB', 1, {
+                upgrade(database) {
+                    // Create a store of objects
+                    const store = database.createObjectStore('users', {
+                        keyPath: 'userId',
+                        autoIncrement: true
+                    });
+
+                    // Create new keys in the object store
+                    store.createIndex('experience', 'experience', { unique: false });
+                    store.createIndex('name', 'name', { unique: true });
+                }
+            });
+
+            // Add all of the user data to the store
+            userData.forEach(async user => {
+                await db.add('users', user);
+            });
+        })();
+    </script>
+</body>
+</html>

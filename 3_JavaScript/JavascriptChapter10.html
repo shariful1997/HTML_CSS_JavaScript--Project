@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 10: Errors and Testing</title>
+</head>
+<body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+    <h1>Chapter 10: Errors and Testing</h1>
+    
+    <!--Catching and Neutralizing an Error -->
+    <div>
+        
+        <script>
+            try {
+                const urlString = decodeURI('http%test');
+                console.log('Operation successful!');
+            } catch (errCaught) {
+                console.log(errCaught);
+            } finally {
+                console.log('The process (including error handling) is complete');
+            }
+        </script>
+    </div>
+
+    <!--  Catching Different Types of Errors -->
+    <div>
+      
+        <script>
+            try {
+                // Some code that will raise an error
+            }
+             catch (errorInstance) {
+                if (errorInstance instanceof RangeError) {
+                    console.log("Caught a RangeError!");
+                } else if (errorInstance instanceof TypeError) {
+                    console.log("Caught a TypeError!");
+                } else {
+                    throw errorInstance;
+                }
+            }
+        </script>
+    </div>
+
+    <!--  Catching Asynchronous Errors -->
+    <div>
+        
+        <script>
+            async function performAsyncTask() {
+                try {
+                    const result = await fetch
+                } catch (asyncError) {
+                    console.log(asyncError);
+                }
+            }
+            performAsyncTask().then(() => {
+                console.log('Async task complete');
+            });
+        </script>
+    </div>
+
+    <!-- Throwing a Standard Error -->
+    <div>
+        
+        <script>
+            function divideSafely(numerator, denominator) {
+                if (denominator == 0) {
+                    throw new Error('Zero division is not allowed');
+                } else {
+                    return numerator / denominator;
+                }
+            }
+            try {
+                const divisionResult = divideSafely(42, 0);
+            } catch (divError) {
+                console.log(`Error encountered: ${divError.message}`);
+            }
+        </script>
+    </div>
+
+    <!--  Writing Unit Tests -->
+    <div>
+        
+        <script>
+            function computeFactorial(inputNum) {
+                if (inputNum < 0) {
+                    throw new RangeError('Factorials are not defined for negative numbers');
+                } else if (inputNum != Math.trunc(inputNum)) {
+                    throw new RangeError('Factorials are only defined for whole numbers');
+                } else {
+                    if (inputNum == 0 || inputNum == 1) {
+                        return 1;
+                    } else {
+                        let product = inputNum;
+                        while (inputNum > 1) {
+                            inputNum--;
+                            product *= inputNum;
+                        }
+                        return product;
+                    }
+                }
+            }
+
+        </script>
+    </div>
+
+</body>
+</html>

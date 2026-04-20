@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3 - Numbers</title>
+</head>
+<body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+    <h1>Chapter 3: Numbers</h1>
+
+    <!--  Generating Random Numbers -->
+    <div id="random-numbers">
+        
+        <script>
+            const autoNum = Math.random();
+            console.log(autoNum);  
+        </script>
+    </div>
+
+    <!--Generating Cryptographically Secure Random Numbers -->
+    <div id="crypto random numbers">
+        
+        <script>
+            const random = new Uint32Array(2);
+            window.crypto.getRandomValues(random);
+            console.log(random[0]);  
+        </script>
+    </div>
+
+    <!--Rounding to a Specific Decimal Place -->
+    <div id="rounding decimals">
+        
+        <script>
+            const num1 = 8.6789;
+            const num2 = num1.toFixed(2);
+            console.log(num2);  
+        </script>
+    </div>
+
+    <!-- Preserving Accuracy  -->
+    <section id="decimal accuracy">
+        
+        <script>
+            const result = 10 + 20;
+            console.log(result); 
+            
+        </script>
+    </section>
+
+    <!--  Converting a String to a Number -->
+    <div id="string to number">
+        
+        <script>
+            const number = "7898";
+            const numFromString = Number(number);
+            console.log(numFromString); 
+        </script>
+    </section>
+
+    <!--Converting a Decimal to a Hexadecimal Value -->
+    <div id="decimal to hexadecimal">
+      
+        <script>
+            const decimals = 255;
+            const hexadecimals = decimals.toString(16);
+            console.log(hexadecimals);  
+        </script>
+    </div>
+
+    <!-- Converting Between Degrees and Radians -->
+    <div id="degrees radians">
+        
+        <script>
+            const main = 90;
+            const radian = main * (Math.PI / 180);
+            console.log(radian); 
+        </script>
+    </div>
+
+</body>
+</html>

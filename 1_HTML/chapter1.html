@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1</title> 
+  <link rel="icon" href="images.png">
+  <link rel="stylesheet" href="style.css"> 
+  <style>
+    /* Resetting default margin and padding */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-image: url('images.jpeg'); /* Background image for the page */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Header styling with crimson background and white text */
+    header {
+      background-color: crimson;
+      text-align: center;
+      padding: 15px 0;
+      color: white;
+    }
+
+    /* Main content styling with flexible layout */
+    main {
+      flex: 2;
+      padding: 20px;
+      display: flex;
+    }
+
+    /* Styling for the content section */
+    .content {
+      flex: 1;
+      padding-left: 20px;
+    }
+
+    /* Footer section styling with black background and white text */
+    footer {
+      text-align: center;
+      color: white;
+      background-color: teal;
+      padding: 20px;
+      width: 100%;
+    }
+
+    /* Ensuring spacing in footer content */
+    footer p, footer h3 {
+      margin: 5px 0;
+    }
+
+    /* Wrapper class to manage layout structure */
+    .wrapper {
+      display:flex;
+    }
+
+    /* Styling for the navigation menu */
+    .nav {
+      background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent background */
+      width: 200px;
+      padding: 20px;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5); 
+      overflow-y:auto; /* Scrollable navigation */
+      max-height: 190vh;
+    }
+
+    .nav a {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      background-color: #cd0e28;
+      border-radius: 20px;
+      text-align: center;
+      transition: background-color 1s ease;
+    }
+
+    .nav a:hover {
+      background-color: #290707;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Part 1 - Getting to Know HTML</h1> 
+  </header>
+
+  <div class="wrapper">
+    <!-- Navigation bar on the left -->
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <a href="index.html">Back Home</a>
+    </nav>
+
+    <main>
+      <div class="content">
+        <h2 style="background-color: cadetblue;">Welcome to my project</h2>
+        <p style="background-color: antiquewhite;">Comments in HTML start with &lt;!-- and end with --&gt;.</p>
+        <h3 style="background-color: cadetblue;">In this part, we will learn how to comment code, write code in the head, and link to CSS. Looking forward to learning more about HTML.</h3>
+        <p style="background-color: azure; color: darkgrey; height: fit-content; width: fit-content;">
+          Click on the links left:
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <h3>MD SHARIFUL ISLAM</h3> 
+    <p>Student of ASP.NET</p>
+    <p>Round 65</p>
+    <p>Find me on social media</p>
+    <a href="https://www.facebook.com/adnan.sharif.716?mibextid=ZbWKwL" target="_blank">
+      <img src="images (1).png" height="40" width="40" alt="Facebook"> 
+    </a>
+    <p style="color: red;">&copy; Sharif, all rights reserved</p> <!-- Copyright notice -->
+  </footer>
+</body>
+</html>

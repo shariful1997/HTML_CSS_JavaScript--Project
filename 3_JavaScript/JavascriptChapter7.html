@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 7 Code Examples</title>
+</head>
+
+<body>
+    <nav class="nav">
+      <!-- <h2 style="color: white;">Chapter-1</h2> -->
+      <button style="color: red; background-color: chartreuse;">
+        <a href="index.html"><b>Back Home</b></a>
+      </button>
+  </nav>
+    <h1> Chapter 7-Objects </h1>
+
+    <!--  Checking if an Object Is a Certain Type -->
+    <script>
+        const mysteryObject = new Date(2021, 2, 1);
+
+        if (mysteryObject instanceof Date) {
+            console.log('mysteryObject is a Date');
+        }
+
+        if (!(mysteryObject instanceof Date)) {
+            console.log('mysteryObject is not a Date');
+        }
+    </script>
+
+    <!-- Using an Object Literal to Bundle Data -->
+    <script>
+        const employee = {
+            employeeId: 402,
+            firstName: 'Fahim',
+            lastName: 'Foysal',
+            birthDate: new Date(1995, 8, 15)
+        };
+
+        console.log(employee.firstName);
+        employee.role = 'Student';
+        console.log(employee.role);  
+    </script>
+
+    <!-- Checking If an Object Has a Property -->
+    <script>
+        const address = {
+            country: 'bangladesh',
+            city: 'Dhaka',
+
+        };
+
+        if ('country' in address) {
+            console.log('Address has a details');
+        }
+
+        if (!('zip' in address)) {
+            console.log('No zip code in address');
+        }
+    </script>
+
+    <!-- Iterating Over All the Properties of an Object -->
+    <script>
+        const addressProps = Object.keys(address);
+
+        for (const prop of addressProps) {
+            console.log(`Property: ${prop}, Value: ${address[prop]}`);
+        }
+    </script>
+
+    <!--  Testing for an Empty Object -->
+    <script>
+        const blankObject = {};
+
+        if (Object.keys(blankObject).length === 0) {
+            console.log('Object is empty');
+        }
+
+        const objectWithProperty = { price: 50.99 };
+        if (Object.keys(objectWithProperty).length > 0) {
+            console.log('Object is not empty');
+        }
+    </script>
+
+    <!-- Merging the Properties of Two Objects -->
+
+    <script>
+        const person = {
+            firstName: 'Fahim',
+            lastName: 'Foysal'
+        };
+
+        const details = {
+            age: 22,
+            occupation: 'Student'
+        };
+
+        const mergedObject = { ...person, ...details };
+        console.log(mergedObject);
+    </script>
+    <script>
+        // <!-- Cloning an Object -->
+        const animal = {
+            name: 'Cow',
+            class: 'Mammalia',
+            order: 'Carnivora',
+            family: 'Canidae',
+            genus: 'Vulpes',
+            species: 'Vulpes vulpes'
+        };
+
+        const animalCopy = { ...animal };
+        console.log(animalCopy.species); 
+    </script>
+
+</body>
+
+</html>
